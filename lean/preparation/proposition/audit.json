@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Coincident and antipodal vectors are allowed, giving expectations of either sign at the endpoints and allowing zero probability for the other sign.",
+      "clause": "bloch-model",
+      "conclusion": "The dot product is the ideal expectation of the two measured signs and determines their probabilities through normalization.",
+      "definitions": "Fin 3 → ℝ represents three real coordinates. Unit length is expressed by the sum of squares being one, and correlation is the sum of coordinate products.",
+      "dependencies": "The Lean model uses finite real sums. Its physical interpretation is the Bloch representation in Eqs. (3)–(5).",
+      "hypotheses": "Both families consist of unit vectors, representing pure qubit preparations and binary rank-one projective measurements. One efficiency applies to every input pair.",
+      "nonvacuity": "For any positive n and m, assigning the fixed vector (1,0,0) gives admissible families of unit vectors.",
+      "quantifiers": "Every preparation and measurement input has its own vector. The thresholds quantify existentially over both families of vectors and positive finite input counts.",
+      "scope_and_credit": "Diviánszky, Márton, Bene and Vértesi give the probability and unit-vector model in §I p. 2, Eqs. (1)–(5) and Fig. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At η=0 every run gives the separate failure label. At η=1 its probability vanishes and the successful entries are ideal.",
+      "clause": "three-outcome-probabilities",
+      "conclusion": "The successful entries sum to η, and the failure entry contributes the remaining probability mass 1−η.",
+      "definitions": "Option Bool uses some true for +1, some false for −1, and none for 0. The successful entries are the Born probabilities scaled by η.",
+      "dependencies": "The formulas use the Born probabilities in Eqs. (1)–(5), the common detection probability in §II.C, and the separate failure event in §III.D.",
+      "hypotheses": "The two vector families are unit and η lies in the closed unit interval by the definition of the threshold set.",
+      "nonvacuity": "Every allowed dot product lies in [−1,1], so all three entries are nonnegative and normalized throughout the efficiency interval.",
+      "quantifiers": "At each input pair the same η determines a probability for every one of the three possible outputs.",
+      "scope_and_credit": "The first open question after Eq. (38) considers this extra label. Section III.D supplies a one-bit simulation at η=1/2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At η=0 output +1 is certain. At η=1 the two sign probabilities are those of the ideal experiment.",
+      "clause": "binary-coarse-graining",
+      "conclusion": "The binary expectation is η times the ideal expectation plus 1−η, matching Eq. (28) and §II.C before Eq. (37).",
+      "definitions": "Bool true represents +1 and absorbs the failure probability. Bool false represents −1 and retains its ternary probability.",
+      "dependencies": "The output map sends 0 and +1 to +1 and sends −1 to −1. The expectation of a normalized binary behavior determines both probabilities.",
+      "hypotheses": "Every failed detection is sent to +1, and the efficiency is common to all input pairs.",
+      "nonvacuity": "Grouping the three normalized nonnegative probabilities into the two output classes gives a normalized nonnegative binary distribution.",
+      "quantifiers": "For each fixed x and y, the binary model uses the same η and vectors as the ternary model.",
+      "scope_and_credit": "The fixed +1 assignment is the paper’s convention in §II.C. It gives the binary reference threshold in Eq. (38).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant encoders and decoders and zero weights are allowed. In the ternary model a decoder can choose the failure label.",
+      "clause": "classical-one-bit-simulation",
+      "conclusion": "Summing the weights of all pairs whose decoder returns the given output yields the full conditional probability table.",
+      "definitions": "A finite strategy is a pair of a map from Fin n to Bool and a map from Bool and Fin m to the allowed output type.",
+      "dependencies": "Shared randomness induces finite weights by grouping all random choices giving the same strategy. Private random choices can also be sampled in advance for the finitely many inputs.",
+      "hypotheses": "The strategy weights are nonnegative, independent of the actual inputs, and normalized by a sum equal to one.",
+      "nonvacuity": "Concentrating all weight on a single deterministic pair includes each deterministic strategy in the simulation class.",
+      "quantifiers": "There is one existential weight function for the whole behavior. The probability equation holds for every preparation, measurement and output.",
+      "scope_and_credit": "Section I p. 3, Eqs. (9)–(14), describes the deterministic binary strategies. The ternary decoder has the enlarged output alphabet used in §III.D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both models give deterministic classical behaviors. The infimum allows the threshold to be approached without a witness at the threshold itself.",
+      "clause": "threshold-quantifiers",
+      "conclusion": "The infima represent the least limiting efficiencies across all admissible finite experiments, with the existential witness inside the set definition.",
+      "definitions": "The thresholds are real infima of separate efficiency sets. Their membership tests use the binary and ternary probability tables respectively.",
+      "dependencies": "For binary outcomes the finite classical polytope is equivalently described in expectation coordinates. The ternary model tests the entire probability table.",
+      "hypotheses": "Both sets impose the same positivity and unit-family conditions. Each experiment has a single real η shared by all input pairs.",
+      "nonvacuity": "The finite §II.A binary witness at η=1 also witnesses ternary nonclassicality, since a ternary classical strategy would coarse-grain to a binary one. Both sets are bounded below by zero.",
+      "quantifiers": "For each η in [0,1], there must exist positive finite n,m and two unit vector families for which no one-bit simulation of the corresponding behavior exists.",
+      "scope_and_credit": "The binary infimum expresses Eq. (38) operationally. The first question after that equation asks what changes when keeping the failure label.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds on K_D in Eq. (22) place its reciprocal above zero and below one. The witness test in Eq. (37) uses strict separation.",
+      "clause": "binary-threshold-reference",
+      "conclusion": "Equation (38) gives the reciprocal of K_D as the binary threshold. This is a source result providing the baseline for the strict comparison.",
+      "definitions": "K_D is the source’s witness ratio of Eq. (19) with S(M) from Eq. (20). Lean uses the binary behavior’s operational infimum.",
+      "dependencies": "Binary expectation coordinates determine both probabilities. Exceeding L₂(M) in some witness is equivalent to separation from the finite classical convex hull.",
+      "hypotheses": "The identification uses the fixed +1 convention, a common efficiency and rank-one measurements in the q(M) optimization of Eq. (8).",
+      "nonvacuity": "Section II.B provides a finite witness giving the binary upper bound, so its operational efficiency set contains genuine nonclassical experiments.",
+      "quantifiers": "The source optimizes over finite witness matrices of arbitrary dimensions. The operational binary definition covers all matching finite Bloch experiments.",
+      "scope_and_credit": "The reciprocal and the upper bound 0.6377 are results of the paper’s authors. The registered proof obligation compares the two operational thresholds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality belongs to the negation of the strict decrease. Coarse-graining gives the non-strict ordering by preserving classicality.",
+      "clause": "strict-third-outcome-comparison",
+      "conclusion": "Lean uses strict less-than with the three-outcome threshold on the left. Proof or disproof settles the affirmative proposition or its negation.",
+      "definitions": "The left threshold keeps the distinct non-detection outcome, while the right threshold groups it with the +1 output.",
+      "dependencies": "The target uses the two operational threshold definitions and the classicalBit predicate. The reciprocal identity is established explanatory context.",
+      "hypotheses": "Both use pure preparations, rank-one projective binary measurements and classical comparison with one bit and shared randomness.",
+      "nonvacuity": "Both infima have nonempty bounded-below domains. The paper’s §III.D model gives a classical point at efficiency 1/2 for every allowed ternary experiment.",
+      "quantifiers": "The proposition compares two fixed real infima, each over efficiencies admitting at least one nonclassical finite experiment with positive input counts.",
+      "scope_and_credit": "The authors pose the strict comparison in the first open question after Eq. (38). The last sentence separately asks about the most general symmetric model.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4be0119576c0d930b277d502e76c4d215dc146d71c51c31bc5729ddd04533de7",
+  "repository": "lean4human/L4H-20261209-230500-320C-DivianszkyEtAlThirdNondetectionOutcomeThreshold",
+  "reviewer_operation": "site-review-JUx8yywqOYJjzRWdVJgdFhVtnZS2idcPXv5xn1CpioM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Original statement and Definitions and assumptions cover both Bloch families, both outcome distributions, the shared efficiency, classical strategy mixtures, the existential finite witnesses, and both infima. The known binary identity supplies context, and the final strict comparison is the proof obligation. This covers the first open question after Eq. (38), with the later general tightness question separately located.",
+  "source_digest": "d19e5a04129a5df110752de80c357ce880bff3004d735df83fda59f0f75978a3",
+  "target_id": "proposition"
+}

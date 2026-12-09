@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Alice prepares pure qubit states indexed by $x=1,\\dots,n$, and Bob performs binary rank-one projective qubit measurements indexed by $y=1,\\dots,m$. Write $E_{xy}=\\mathbf a_x\\cdot\\mathbf b_y$, where $\\mathbf a_x,\\mathbf b_y\\in S^2\\subset\\mathbb R^3$ are their unit Bloch vectors. Let $\\eta\\in[0,1]$ be the common detection efficiency.",
+      "id": "bloch-model",
+      "lean_fragment": "def DivianszkyThirdOutcome.unitVectors {n : ℕ} (a : Fin n → Fin 3 → ℝ) : Prop :=\n  ∀ x, ∑ i : Fin 3, (a x i) ^ 2 = 1\n\nnoncomputable def DivianszkyThirdOutcome.correlation (a b : Fin 3 → ℝ) : ℝ :=\n  ∑ i, a i * b i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice prepares pure qubit states indexed by $x=1,\\dots,n$, and Bob performs binary rank-one projective qubit measurements indexed by $y=1,\\dots,m$. Write $E_{xy}=\\mathbf a_x\\cdot\\mathbf b_y$, where $\\mathbf a_x,\\mathbf b_y\\in S^2\\subset\\mathbb R^3$ are their unit Bloch vectors. Let $\\eta\\in[0,1]$ be the common detection efficiency. If Bob keeps a separate output $0$ for a failed detection, the three-outcome statistics are\n$$\nP_\\eta^{(3)}(\\pm1\\mid x,y)=\\frac{\\eta(1\\pm E_{xy})}{2},\\qquad\nP_\\eta^{(3)}(0\\mid x,y)=1-\\eta.\n$$",
+      "id": "three-outcome-probabilities",
+      "lean_fragment": "noncomputable def DivianszkyThirdOutcome.ternary {n m : ℕ} (η : ℝ)\n    (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ) :\n    Fin n → Fin m → Option Bool → ℝ :=\n  fun x y o => match o with\n    | some true => η * (1 + DivianszkyThirdOutcome.correlation (a x) (b y)) / 2\n    | some false => η * (1 - DivianszkyThirdOutcome.correlation (a x) (b y)) / 2\n    | none => 1 - η",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If he instead assigns every failure to $+1$ as in Eq. (38), the two-outcome statistics are\n$$\nP_\\eta^{(2)}(+1\\mid x,y)=P_\\eta^{(3)}(+1\\mid x,y)+P_\\eta^{(3)}(0\\mid x,y),\\qquad\nP_\\eta^{(2)}(-1\\mid x,y)=P_\\eta^{(3)}(-1\\mid x,y).\n$$",
+      "id": "binary-coarse-graining",
+      "lean_fragment": "noncomputable def DivianszkyThirdOutcome.binary {n m : ℕ} (η : ℝ)\n    (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ) :\n    Fin n → Fin m → Bool → ℝ :=\n  fun x y o => match o with\n    | true => η * (1 + DivianszkyThirdOutcome.correlation (a x) (b y)) / 2 + (1 - η)\n    | false => η * (1 - DivianszkyThirdOutcome.correlation (a x) (b y)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "## Definitions and assumptions\n\nThe preparation and measurement input counts range over all positive integers. The same $\\eta$ applies to every preparation and measurement pair. In either model the comparison class consists of all probability mixtures of deterministic one-bit strategies $(f,g)$, with $f:\\{1,\\dots,n\\}\\to\\{0,1\\}$ and $g:\\{0,1\\}\\times\\{1,\\dots,m\\}\\to B_r$, where $B_2=\\{-1,+1\\}$ and $B_3=\\{-1,0,+1\\}$. Thus a classical simulation of $P$ has nonnegative weights $w_{f,g}$, independent of the inputs, with $\\sum_{f,g}w_{f,g}=1$ and\n$$\nP(o\\mid x,y)=\\sum_{f,g}w_{f,g}\\,\\mathbf 1_{\\{g(f(x),y)=o\\}}\n$$\nfor all inputs and outputs. The detection-efficiency comparison retains the rank-one projective qubit measurements used in the derivation of Eq. (38).",
+      "id": "classical-one-bit-simulation",
+      "lean_fragment": "def DivianszkyThirdOutcome.classicalBit {n m : ℕ} {O : Type}\n    [Fintype O] [DecidableEq O] (p : Fin n → Fin m → O → ℝ) : Prop :=\n  ∃ w : ((Fin n → Bool) × (Bool → Fin m → O)) → ℝ,\n    (∀ s, 0 ≤ w s) ∧\n    (∑ s, w s = 1) ∧\n    ∀ x y o, p x y o = ∑ s, w s * (if s.2 (s.1 x) y = o then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r=2,3$, define $\\eta_{\\mathrm{crit}}^{(r)}$ as the infimum of efficiencies $\\eta\\in[0,1]$ for which, for some finite $n,m$ and some such Bloch vectors, the corresponding $P_\\eta^{(r)}$ cannot be simulated with one classical bit from Alice to Bob and shared randomness.",
+      "id": "threshold-quantifiers",
+      "lean_fragment": "noncomputable def DivianszkyThirdOutcome.binaryThreshold : ℝ :=\n  sInf {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∃ (n m : ℕ) (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ),\n      0 < n ∧ 0 < m ∧ DivianszkyThirdOutcome.unitVectors a ∧\n      DivianszkyThirdOutcome.unitVectors b ∧\n      ¬ DivianszkyThirdOutcome.classicalBit (DivianszkyThirdOutcome.binary η a b)}\n\n/-- The corresponding threshold when failed detections are retained as an outcome. -/\nnoncomputable def DivianszkyThirdOutcome.ternaryThreshold : ℝ :=\n  sInf {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∃ (n m : ℕ) (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ),\n      0 < n ∧ 0 < m ∧ DivianszkyThirdOutcome.unitVectors a ∧\n      DivianszkyThirdOutcome.unitVectors b ∧\n      ¬ DivianszkyThirdOutcome.classicalBit (DivianszkyThirdOutcome.ternary η a b)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the binary model the paper establishes $\\eta_{\\mathrm{crit}}^{(2)}=1/K_D$ in Eq. (38), where $K_D$ is the constant defined in Eq. (19).",
+      "id": "binary-threshold-reference",
+      "lean_fragment": "/-- The binary-output threshold of Eq. (38), expressed as an infimum over\n    efficiencies for which a finite experiment cannot be simulated with one bit. -/\nnoncomputable def DivianszkyThirdOutcome.binaryThreshold : ℝ :=\n  sInf {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∃ (n m : ℕ) (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ),\n      0 < n ∧ 0 < m ∧ DivianszkyThirdOutcome.unitVectors a ∧\n      DivianszkyThirdOutcome.unitVectors b ∧\n      ¬ DivianszkyThirdOutcome.classicalBit (DivianszkyThirdOutcome.binary η a b)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether retaining the third outcome strictly lowers this threshold, that is,\n$$\n\\eta_{\\mathrm{crit}}^{(3)}<\\eta_{\\mathrm{crit}}^{(2)}.\n$$",
+      "id": "strict-third-outcome-comparison",
+      "lean_fragment": "/-- Does retaining non-detection as a third outcome strictly lower the threshold? -/\ndef wishpool_target_prop : Prop :=\n  DivianszkyThirdOutcome.ternaryThreshold < DivianszkyThirdOutcome.binaryThreshold",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-184626edc9b62a96b1e6555202b3a72f7bbaa150",
+  "reading": {
+    "en": {
+      "contribution": "The target compares the infimum of efficiencies admitting a nonclassical finite experiment under each of two loss conventions. Both models use pure qubit preparations and binary rank-one projective measurements.",
+      "credit": "Péter Diviánszky, István Márton, Erika Bene and Tamás Vértesi pose the third-outcome question after Eq. (38). They establish the binary threshold and adapt the Gisin–Gisin classical model at efficiency 1/2 in §III.D.",
+      "motivation": "Keeping a separate failure outcome may reduce the symmetric detector efficiency required to exclude classical one-bit explanations of qubit experiments.",
+      "statement": "Alice prepares pure qubit states indexed by $x=1,\\dots,n$, and Bob performs binary rank-one projective qubit measurements indexed by $y=1,\\dots,m$. Write $E_{xy}=\\mathbf a_x\\cdot\\mathbf b_y$, where $\\mathbf a_x,\\mathbf b_y\\in S^2\\subset\\mathbb R^3$ are their unit Bloch vectors. Let $\\eta\\in[0,1]$ be the common detection efficiency. If Bob keeps a separate output $0$ for a failed detection, the three-outcome statistics are\n$$\nP_\\eta^{(3)}(\\pm1\\mid x,y)=\\frac{\\eta(1\\pm E_{xy})}{2},\\qquad\nP_\\eta^{(3)}(0\\mid x,y)=1-\\eta.\n$$\nIf he instead assigns every failure to $+1$ as in Eq. (38), the two-outcome statistics are\n$$\nP_\\eta^{(2)}(+1\\mid x,y)=P_\\eta^{(3)}(+1\\mid x,y)+P_\\eta^{(3)}(0\\mid x,y),\\qquad\nP_\\eta^{(2)}(-1\\mid x,y)=P_\\eta^{(3)}(-1\\mid x,y).\n$$\nFor $r=2,3$, define $\\eta_{\\mathrm{crit}}^{(r)}$ as the infimum of efficiencies $\\eta\\in[0,1]$ for which, for some finite $n,m$ and some such Bloch vectors, the corresponding $P_\\eta^{(r)}$ cannot be simulated with one classical bit from Alice to Bob and shared randomness.\n\nIn the binary model the paper establishes $\\eta_{\\mathrm{crit}}^{(2)}=1/K_D$ in Eq. (38), where $K_D$ is the constant defined in Eq. (19). Determine whether retaining the third outcome strictly lowers this threshold, that is,\n$$\n\\eta_{\\mathrm{crit}}^{(3)}<\\eta_{\\mathrm{crit}}^{(2)}.\n$$",
+      "title": "Can a third non-detection outcome lower the critical efficiency for qubit certification? (Diviánszky–Márton–Bene–Vértesi)"
+    },
+    "zh": {
+      "contribution": "目标比较两种处理未探测事件的方式下，存在有限非经典实验的效率下确界。两种模型均采用纯量子比特制备和二结果秩一投影测量。",
+      "credit": "Péter Diviánszky、István Márton、Erika Bene 与 Tamás Vértesi 在式 (38) 后提出第三输出子问。他们给出二结果阈值，并在第 III.D 节改写 Gisin–Gisin 协议以模拟效率为二分之一时的三结果统计。",
+      "motivation": "保留单独的未探测输出可能降低对称探测效率的要求，使制备与测量实验能在更低效率下排除经典一比特模拟。",
+      "statement": "Alice 制备由 $x=1,\\dots,n$ 标记的纯量子比特态，Bob 实施由 $y=1,\\dots,m$ 标记的二结果秩一投影测量。记 $E_{xy}=\\mathbf a_x\\cdot\\mathbf b_y$，其中 $\\mathbf a_x,\\mathbf b_y\\in S^2\\subset\\mathbb R^3$ 为相应的单位布洛赫向量。设共同探测效率为 $\\eta\\in[0,1]$。若 Bob 保留单独的未探测输出 $0$，三结果统计为\n$$\nP_\\eta^{(3)}(\\pm1\\mid x,y)=\\frac{\\eta(1\\pm E_{xy})}{2},\\qquad\nP_\\eta^{(3)}(0\\mid x,y)=1-\\eta.\n$$\n若按照式 (38) 对应的模型将未探测事件均归入 $+1$，二结果统计为\n$$\nP_\\eta^{(2)}(+1\\mid x,y)=P_\\eta^{(3)}(+1\\mid x,y)+P_\\eta^{(3)}(0\\mid x,y),\\qquad\nP_\\eta^{(2)}(-1\\mid x,y)=P_\\eta^{(3)}(-1\\mid x,y).\n$$\n对 $r=2,3$，令 $\\eta_{\\mathrm{crit}}^{(r)}$ 为所有满足下述条件的效率 $\\eta\\in[0,1]$ 的下确界：存在有限的 $n,m$ 及上述布洛赫向量，使相应的 $P_\\eta^{(r)}$ 无法由 Alice 向 Bob 传送一个经典比特并使用共享随机性的协议模拟。\n\n原文式 (38) 已建立二结果模型中 $\\eta_{\\mathrm{crit}}^{(2)}=1/K_D$，其中 $K_D$ 由式 (19) 定义。确定保留第三种输出能否严格降低此阈值，即\n$$\n\\eta_{\\mathrm{crit}}^{(3)}<\\eta_{\\mathrm{crit}}^{(2)}.\n$$",
+      "title": "保留第三种未探测输出能否降低量子比特认证的临界效率？（Diviánszky、Márton、Bene 与 Vértesi）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230500-320C-DivianszkyEtAlThirdNondetectionOutcomeThreshold",
+  "review_scope": {
+    "boundary_cases": "At η=0 both models give deterministic failure behaviors. At η=1 the failure probability vanishes. An infimum allows for nonattainment.",
+    "correspondence": {
+      "conclusion": "The ternary critical efficiency is strictly less than the binary critical efficiency. The Lean comparison has the ternary threshold on the left.",
+      "correspondence": "The scaled Born probabilities and the failure mass give the three entries. Grouping the failure mass with +1 gives the binary expectation of Eq. (37) and the binary baseline of Eq. (38).",
+      "definitions": "The target uses unit Bloch vectors, their dot products, two probability tables, and finite convex mixtures of deterministic one-bit strategies.",
+      "hypotheses": "Both models use positive finite input counts, pure qubit preparations, rank-one projective measurements and a common efficiency for every input pair.",
+      "reviewer": "site-review-JUx8yywqOYJjzRWdVJgdFhVtnZS2idcPXv5xn1CpioM",
+      "scope": "This fixes the rank-one third-output question. A separate question in the same paragraph concerns the upper bound for the most general symmetric detection model.",
+      "source_statement": "The first open question after Eq. (38) in §II.C p. 6 asks whether allowing Bob a separate outcome for detection failures can lower the threshold."
+    },
+    "dependencies": "The target uses finite types and sums, real numbers and real infima from Mathlib. Equations (19) and (38) explain the established binary baseline.",
+    "domains": "Positive finite n and m index inputs. Vectors lie on the unit sphere of three real dimensions, η lies in [0,1], and the output types are Bool and Option Bool.",
+    "nonvacuity": "At η=1 the finite §II.A binary witness gives a ternary witness as well, by preservation of classicality under coarse-graining. Both efficiency sets are bounded below by zero.",
+    "preparer": "site-publication-184626edc9b62a96b1e6555202b3a72f7bbaa150",
+    "reviewer": "site-review-JUx8yywqOYJjzRWdVJgdFhVtnZS2idcPXv5xn1CpioM",
+    "source_sha256": "d19e5a04129a5df110752de80c357ce880bff3004d735df83fda59f0f75978a3",
+    "target_digest": "6f6bb7b45a3a28778ef98dced167f9ec1bf5329bad04d51c6f39b6425988d700"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Péter Diviánszky",
+      "István Márton",
+      "Erika Bene",
+      "Tamás Vértesi"
+    ],
+    "locator": "§II.C, printed and PDF p. 6, right column, paragraph immediately after Eq. (38). “An open problem is whether this third outcome can lower the detection efficiency threshold.” The model is described on the same page before Eq. (37).",
+    "path": "README.md",
+    "prior_credit": "Diviánszky, Márton, Bene and Vértesi establish the binary threshold 1/K_D in Eq. (38) and its upper bound 0.6377. Their adaptation of the Gisin–Gisin protocol in §III.D, pp. 12, Eqs. (69)–(74), simulates the separate non-detection outcome at efficiency 1/2. The strict comparison between the thresholds is posed as open in §II.C.",
+    "revision": "184626edc9b62a96b1e6555202b3a72f7bbaa150",
+    "sha256": "d19e5a04129a5df110752de80c357ce880bff3004d735df83fda59f0f75978a3"
+  },
+  "source_digest": "d19e5a04129a5df110752de80c357ce880bff3004d735df83fda59f0f75978a3",
+  "sources": {
+    "README.md": {
+      "sha256": "d19e5a04129a5df110752de80c357ce880bff3004d735df83fda59f0f75978a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Pure qubit preparations and rank-one projective binary measurements,\n    represented by their unit Bloch vectors in three real dimensions. -/\ndef DivianszkyThirdOutcome.unitVectors {n : ℕ} (a : Fin n → Fin 3 → ℝ) : Prop :=\n  ∀ x, ∑ i : Fin 3, (a x i) ^ 2 = 1\n\nnoncomputable def DivianszkyThirdOutcome.correlation (a b : Fin 3 → ℝ) : ℝ :=\n  ∑ i, a i * b i\n\n/-- A classical one-bit behavior is a probability mixture of deterministic encodings\n    of the preparation input and deterministic decoders of the bit and measurement input. -/\ndef DivianszkyThirdOutcome.classicalBit {n m : ℕ} {O : Type}\n    [Fintype O] [DecidableEq O] (p : Fin n → Fin m → O → ℝ) : Prop :=\n  ∃ w : ((Fin n → Bool) × (Bool → Fin m → O)) → ℝ,\n    (∀ s, 0 ≤ w s) ∧\n    (∑ s, w s = 1) ∧\n    ∀ x y o, p x y o = ∑ s, w s * (if s.2 (s.1 x) y = o then 1 else 0)\n\n/-- Binary outcomes, with every failed detection assigned to +1 (true). -/\nnoncomputable def DivianszkyThirdOutcome.binary {n m : ℕ} (η : ℝ)\n    (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ) :\n    Fin n → Fin m → Bool → ℝ :=\n  fun x y o => match o with\n    | true => η * (1 + DivianszkyThirdOutcome.correlation (a x) (b y)) / 2 + (1 - η)\n    | false => η * (1 - DivianszkyThirdOutcome.correlation (a x) (b y)) / 2\n\n/-- The same detection process, keeping failed detections as a separate outcome. -/\nnoncomputable def DivianszkyThirdOutcome.ternary {n m : ℕ} (η : ℝ)\n    (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ) :\n    Fin n → Fin m → Option Bool → ℝ :=\n  fun x y o => match o with\n    | some true => η * (1 + DivianszkyThirdOutcome.correlation (a x) (b y)) / 2\n    | some false => η * (1 - DivianszkyThirdOutcome.correlation (a x) (b y)) / 2\n    | none => 1 - η\n\n/-- The binary-output threshold of Eq. (38), expressed as an infimum over\n    efficiencies for which a finite experiment cannot be simulated with one bit. -/\nnoncomputable def DivianszkyThirdOutcome.binaryThreshold : ℝ :=\n  sInf {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∃ (n m : ℕ) (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ),\n      0 < n ∧ 0 < m ∧ DivianszkyThirdOutcome.unitVectors a ∧\n      DivianszkyThirdOutcome.unitVectors b ∧\n      ¬ DivianszkyThirdOutcome.classicalBit (DivianszkyThirdOutcome.binary η a b)}\n\n/-- The corresponding threshold when failed detections are retained as an outcome. -/\nnoncomputable def DivianszkyThirdOutcome.ternaryThreshold : ℝ :=\n  sInf {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∃ (n m : ℕ) (a : Fin n → Fin 3 → ℝ) (b : Fin m → Fin 3 → ℝ),\n      0 < n ∧ 0 < m ∧ DivianszkyThirdOutcome.unitVectors a ∧\n      DivianszkyThirdOutcome.unitVectors b ∧\n      ¬ DivianszkyThirdOutcome.classicalBit (DivianszkyThirdOutcome.ternary η a b)}\n\n/-- Does retaining non-detection as a third outcome strictly lower the threshold? -/\ndef wishpool_target_prop : Prop :=\n  DivianszkyThirdOutcome.ternaryThreshold < DivianszkyThirdOutcome.binaryThreshold\n",
+    "state": "preparing",
+    "target_digest": "6f6bb7b45a3a28778ef98dced167f9ec1bf5329bad04d51c6f39b6425988d700"
+  },
+  "target_id": "proposition"
+}
