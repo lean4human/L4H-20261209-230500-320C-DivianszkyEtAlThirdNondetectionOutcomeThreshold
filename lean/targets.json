@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-230500-320C-DivianszkyEtAlThirdNondetectionOutcomeThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Alice prepares pure qubit states indexed by $x=1,\\dots,n$, and Bob performs binary rank-one projective qubit measurements indexed by $y=1,\\dots,m$. Write $E_{xy}=\\mathbf a_x\\cdot\\mathbf b_y$, where $\\mathbf a_x,\\mathbf b_y\\in S^2\\subset\\mathbb R^3$ are their unit Bloch vectors. Let $\\eta\\in[0,1]$ be the common detection efficiency. If Bob keeps a separate output $0$ for a failed detection, the three-outcome statistics are\n$$\nP_\\eta^{(3)}(\\pm1\\mid x,y)=\\frac{\\eta(1\\pm E_{xy})}{2},\\qquad\nP_\\eta^{(3)}(0\\mid x,y)=1-\\eta.\n$$\nIf he instead assigns every failure to $+1$ as in Eq. (38), the two-outcome statistics are\n$$\nP_\\eta^{(2)}(+1\\mid x,y)=P_\\eta^{(3)}(+1\\mid x,y)+P_\\eta^{(3)}(0\\mid x,y),\\qquad\nP_\\eta^{(2)}(-1\\mid x,y)=P_\\eta^{(3)}(-1\\mid x,y).\n$$\nFor $r=2,3$, define $\\eta_{\\mathrm{crit}}^{(r)}$ as the infimum of efficiencies $\\eta\\in[0,1]$ for which, for some finite $n,m$ and some such Bloch vectors, the corresponding $P_\\eta^{(r)}$ cannot be simulated with one classical bit from Alice to Bob and shared randomness.\n\nIn the binary model the paper establishes $\\eta_{\\mathrm{crit}}^{(2)}=1/K_D$ in Eq. (38), where $K_D$ is the constant defined in Eq. (19). Determine whether retaining the third outcome strictly lowers this threshold, that is,\n$$\n\\eta_{\\mathrm{crit}}^{(3)}<\\eta_{\\mathrm{crit}}^{(2)}.\n$$",
+          "title": "Can a third non-detection outcome lower the critical efficiency for qubit certification? (Diviánszky–Márton–Bene–Vértesi)",
+          "value": "A strict improvement would show that retaining failed detections can certify qubit behavior against a classical one-bit model at a lower symmetric efficiency."
+        },
+        "zh": {
+          "statement": "Alice 制备由 $x=1,\\dots,n$ 标记的纯量子比特态，Bob 实施由 $y=1,\\dots,m$ 标记的二结果秩一投影测量。记 $E_{xy}=\\mathbf a_x\\cdot\\mathbf b_y$，其中 $\\mathbf a_x,\\mathbf b_y\\in S^2\\subset\\mathbb R^3$ 为相应的单位布洛赫向量。设共同探测效率为 $\\eta\\in[0,1]$。若 Bob 保留单独的未探测输出 $0$，三结果统计为\n$$\nP_\\eta^{(3)}(\\pm1\\mid x,y)=\\frac{\\eta(1\\pm E_{xy})}{2},\\qquad\nP_\\eta^{(3)}(0\\mid x,y)=1-\\eta.\n$$\n若按照式 (38) 对应的模型将未探测事件均归入 $+1$，二结果统计为\n$$\nP_\\eta^{(2)}(+1\\mid x,y)=P_\\eta^{(3)}(+1\\mid x,y)+P_\\eta^{(3)}(0\\mid x,y),\\qquad\nP_\\eta^{(2)}(-1\\mid x,y)=P_\\eta^{(3)}(-1\\mid x,y).\n$$\n对 $r=2,3$，令 $\\eta_{\\mathrm{crit}}^{(r)}$ 为所有满足下述条件的效率 $\\eta\\in[0,1]$ 的下确界：存在有限的 $n,m$ 及上述布洛赫向量，使相应的 $P_\\eta^{(r)}$ 无法由 Alice 向 Bob 传送一个经典比特并使用共享随机性的协议模拟。\n\n原文式 (38) 已建立二结果模型中 $\\eta_{\\mathrm{crit}}^{(2)}=1/K_D$，其中 $K_D$ 由式 (19) 定义。确定保留第三种输出能否严格降低此阈值，即\n$$\n\\eta_{\\mathrm{crit}}^{(3)}<\\eta_{\\mathrm{crit}}^{(2)}.\n$$",
+          "title": "保留第三种未探测输出能否降低量子比特认证的临界效率？（Diviánszky、Márton、Bene 与 Vértesi）",
+          "value": "若严格改进成立，则保留未探测输出可使制备与测量实验在更低的对称探测效率下，排除经典一比特模拟并认证量子比特行为。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Péter Diviánszky",
+          "István Márton",
+          "Erika Bene",
+          "Tamás Vértesi"
+        ],
+        "locator": "§II.C, printed and PDF p. 6, right column, paragraph immediately after Eq. (38). “An open problem is whether this third outcome can lower the detection efficiency threshold.” The model is described on the same page before Eq. (37).",
+        "path": "README.md",
+        "prior_credit": "Diviánszky, Márton, Bene and Vértesi establish the binary threshold 1/K_D in Eq. (38) and its upper bound 0.6377. Their adaptation of the Gisin–Gisin protocol in §III.D, pp. 12, Eqs. (69)–(74), simulates the separate non-detection outcome at efficiency 1/2. The strict comparison between the thresholds is posed as open in §II.C.",
+        "revision": "184626edc9b62a96b1e6555202b3a72f7bbaa150",
+        "sha256": "d19e5a04129a5df110752de80c357ce880bff3004d735df83fda59f0f75978a3"
+      },
+      "state": "preparing",
+      "target_digest": "6f6bb7b45a3a28778ef98dced167f9ec1bf5329bad04d51c6f39b6425988d700"
+    }
+  }
 }
