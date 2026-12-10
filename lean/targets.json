@@ -24,6 +24,30 @@
           "value": "若严格改进成立，则保留未探测输出可使制备与测量实验在更低的对称探测效率下，排除经典一比特模拟并认证量子比特行为。"
         }
       },
+      "review": {
+        "boundary_cases": "At η=0 both models give deterministic failure behaviors. At η=1 the failure probability vanishes. An infimum allows for nonattainment.",
+        "correspondence": {
+          "conclusion": "The ternary critical efficiency is strictly less than the binary critical efficiency. The Lean comparison has the ternary threshold on the left.",
+          "correspondence": "The scaled Born probabilities and the failure mass give the three entries. Grouping the failure mass with +1 gives the binary expectation of Eq. (37) and the binary baseline of Eq. (38).",
+          "definitions": "The target uses unit Bloch vectors, their dot products, two probability tables, and finite convex mixtures of deterministic one-bit strategies.",
+          "hypotheses": "Both models use positive finite input counts, pure qubit preparations, rank-one projective measurements and a common efficiency for every input pair.",
+          "reviewer": "site-review-JUx8yywqOYJjzRWdVJgdFhVtnZS2idcPXv5xn1CpioM",
+          "scope": "This fixes the rank-one third-output question. A separate question in the same paragraph concerns the upper bound for the most general symmetric detection model.",
+          "source_statement": "The first open question after Eq. (38) in §II.C p. 6 asks whether allowing Bob a separate outcome for detection failures can lower the threshold."
+        },
+        "dependencies": "The target uses finite types and sums, real numbers and real infima from Mathlib. Equations (19) and (38) explain the established binary baseline.",
+        "domains": "Positive finite n and m index inputs. Vectors lie on the unit sphere of three real dimensions, η lies in [0,1], and the output types are Bool and Option Bool.",
+        "evidence": {
+          "audit_sha256": "5cdcb5ec8eb363339fe1e73c965f8860363b35127ab19fe896d613203206080c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4be0119576c0d930b277d502e76c4d215dc146d71c51c31bc5729ddd04533de7"
+        },
+        "nonvacuity": "At η=1 the finite §II.A binary witness gives a ternary witness as well, by preservation of classicality under coarse-graining. Both efficiency sets are bounded below by zero.",
+        "preparer": "site-publication-184626edc9b62a96b1e6555202b3a72f7bbaa150",
+        "reviewer": "site-review-JUx8yywqOYJjzRWdVJgdFhVtnZS2idcPXv5xn1CpioM",
+        "source_sha256": "d19e5a04129a5df110752de80c357ce880bff3004d735df83fda59f0f75978a3",
+        "target_digest": "6f6bb7b45a3a28778ef98dced167f9ec1bf5329bad04d51c6f39b6425988d700"
+      },
       "source": {
         "authors": [
           "Péter Diviánszky",
@@ -37,7 +61,7 @@
         "revision": "184626edc9b62a96b1e6555202b3a72f7bbaa150",
         "sha256": "d19e5a04129a5df110752de80c357ce880bff3004d735df83fda59f0f75978a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f6bb7b45a3a28778ef98dced167f9ec1bf5329bad04d51c6f39b6425988d700"
     }
   }
